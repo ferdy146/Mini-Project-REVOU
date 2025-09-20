@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let todos = [];
 
-  // Render function
   function renderTodos(filter = '') {
     todoList.innerHTML = '';
 
@@ -33,13 +32,11 @@ document.addEventListener('DOMContentLoaded', () => {
         </td>
       `;
 
-      // Complete button
       tr.querySelector('.complete-btn').addEventListener('click', () => {
         todos[index].completed = !todos[index].completed;
         renderTodos(filter);
       });
 
-      // Delete button
       tr.querySelector('.delete-btn').addEventListener('click', () => {
         todos.splice(index, 1);
         renderTodos(filter);
@@ -49,7 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Add Task
   todoForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -67,18 +63,15 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTodos();
   });
 
-  // Delete All
   deleteAllBtn.addEventListener('click', () => {
     todos = [];
     renderTodos();
   });
 
-  // Filter (prompt input)
   filterBtn.addEventListener('click', () => {
     const keyword = prompt('Enter keyword to filter:');
     renderTodos(keyword || '');
   });
 
-  // Initial render
   renderTodos();
 });
